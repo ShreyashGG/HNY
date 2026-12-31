@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d2b">
+<title>Happy New Year, Mero Sanu ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--ink:#fff8ff;--muted:#d9cce8;--pink:#ff78ad;--gold:#ffd98a;--night:#160d2b;--card:rgba(255,255,255,.09)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 15% 15%,#51224f 0,transparent 34%),radial-gradient(ellipse at 85% 80%,#183d62 0,transparent 35%),linear-gradient(145deg,#10091f,#21113a 55%,#101b36);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:47px 47px;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.12}to{opacity:.38}}
+button{font:inherit}
+.screen{position:relative;z-index:1;min-height:100vh;display:none;align-items:center;justify-content:center;padding:36px 18px}
+.screen.active{display:flex}
+.panel{width:min(720px,100%);padding:clamp(24px,5vw,48px);text-align:center;border:1px solid rgba(255,255,255,.18);border-radius:30px;background:rgba(25,14,48,.76);box-shadow:0 25px 90px rgba(0,0,0,.35);backdrop-filter:blur(18px)}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-size:.72rem;font-weight:700}
+h1,h2{font-family:'Playfair Display',serif}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.08;margin:14px 0}
+h2{font-size:clamp(1.7rem,5vw,2.6rem);margin:10px 0 14px}
+.script{font-family:'Great Vibes',cursive;color:#ffb6d1;font-size:clamp(2.3rem,7vw,4rem);font-weight:400}
+.subtitle{color:var(--muted);line-height:1.7;max-width:530px;margin:0 auto 24px}
+.heart{font-size:2rem;display:inline-block;animation:heartbeat 1.25s infinite}
+@keyframes heartbeat{50%{transform:scale(1.22)}}
+.primary,.option{border:0;cursor:pointer;transition:.2s transform,.2s background,.2s box-shadow}
+.primary{padding:14px 25px;border-radius:999px;color:#32142b;background:linear-gradient(100deg,#ff9cbd,#ffdc9a);font-weight:800;box-shadow:0 9px 28px #ff78ad35}
+.primary:hover,.option:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0003}
+.progress{height:7px;background:#ffffff1c;border-radius:9px;overflow:hidden;margin:22px 0 28px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff78ad,#ffd98a);transition:width .35s}
+.question-count{color:#f4b8d0;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.question{font-size:clamp(1.35rem,4vw,2rem);margin:12px 0 24px;font-family:'Playfair Display',serif}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.option{padding:16px 12px;border-radius:16px;border:1px solid #ffffff25;color:#fff;background:#ffffff0d;font-weight:600}
+.option:focus-visible,.primary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.option.correct{background:#1f765d;border-color:#79e6b6}
+.option.wrong{background:#873b5b;border-color:#ff9ab9;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.feedback{min-height:28px;margin:18px 0 0;color:var(--gold);font-weight:600}
+.tiny{font-size:.85rem;color:#cdbedc;margin-top:20px}
+#celebration{overflow:hidden;text-align:center}
+#celebration .panel{background:transparent;border:0;box-shadow:none;backdrop-filter:none}
+.year{font-size:clamp(5rem,20vw,11rem);font-family:'Playfair Display',serif;font-weight:700;line-height:1;margin:0;background:linear-gradient(130deg,#fff,#ffd88c 45%,#ff83b5);color:transparent;background-clip:text;text-shadow:0 0 55px #ff9bc455;animation:yearIn 1.3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes yearIn{from{opacity:0;transform:scale(.55) translateY(35px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.celebrate-title{font-family:'Great Vibes',cursive;font-size:clamp(3rem,10vw,6rem);margin:8px 0;color:#ffb4d0;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#celebration .panel{position:relative;z-index:2}
+.letter-wrap{width:min(850px,100%);max-height:88vh;overflow:auto;text-align:left;padding:clamp(22px,5vw,50px);border-radius:24px;color:#4d2940;background:linear-gradient(145deg,#fff9f1,#ffeaf1);box-shadow:0 25px 90px #0006;position:relative}
+.letter-wrap:before{content:"";position:absolute;inset:12px;border:1px solid #e8b9c8;border-radius:16px;pointer-events:none}
+.letter-inner{position:relative;z-index:1}
+.letter-wrap h2{text-align:center;color:#a13f69;font-family:'Great Vibes',cursive;font-size:clamp(2.5rem,7vw,4rem);margin:8px 0 22px}
+.letter-wrap p{font-size:clamp(.96rem,2vw,1.04rem);line-height:1.85;margin:0 0 18px}
+.letter-wrap strong{color:#a13f69}
+.signature{text-align:center;font-family:'Great Vibes',cursive;font-size:2.5rem;color:#b34d78;margin-top:24px}
+.letter-top{text-align:center;color:#b34d78;font-size:.75rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.letter-actions{text-align:center;margin-top:22px}
+.letter-actions button{margin:4px}
+@media(max-width:520px){.options{grid-template-columns:1fr}.screen{padding:18px 12px}.panel{border-radius:22px}.letter-wrap{max-height:92vh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+
+<section class="screen active" id="welcome">
+ <div class="panel">
+  <div class="eyebrow">A little New Year surprise</div>
+  <div class="heart">💗</div>
+  <h1>Hey, my beautiful girl!</h1>
+  <p class="subtitle">Before we welcome another year together, I have a tiny challenge for you. Let’s see how well you know your favourite person. Ready, Mero Sanu?</p>
+  <button class="primary" id="start">Start our little game ✨</button>
+  <p class="tiny">Three questions • One very special surprise</p>
+ </div>
+</section>
+
+<section class="screen" id="quiz">
+ <div class="panel">
+  <div class="eyebrow">Just between us 💌</div>
+  <div class="progress"><span id="progress"></span></div>
+  <div class="question-count" id="counter">Question 1 of 3</div>
+  <div class="question" id="question"></div>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <p class="tiny">No pressure, babi. You’ve got this! ❤️</p>
+ </div>
+</section>
+
+<section class="screen" id="celebration">
+ <div class="panel">
+  <div class="eyebrow">A brand-new chapter for us</div>
+  <div class="celebrate-title">Happy New Year</div>
+  <div class="year">2027</div>
+  <p class="subtitle" style="margin-top:22px">365 more days to love, laugh, grow and make beautiful memories together.</p>
+  <div class="heart">🥂❤️✨</div>
+  <p style="color:#f8d8e7;margin:20px 0 25px">For my Sanu, with all my love.</p>
+  <button class="primary" id="openLetter">Open your love letter 💌</button>
+ </div>
+</section>
+
+<section class="screen" id="letter">
+ <article class="letter-wrap">
+  <div class="letter-inner">
+   <div class="letter-top">A letter from my heart to yours</div>
+   <h2>To Mero Sanu ❤️</h2>
+   <p><strong>Happy New Year, my love! </strong>❤️🥹</p>
+   <p>As we welcome another year, I just want you to know how grateful I am to have you in my life. You are one of the most beautiful things that have ever happened to me, and every moment with you makes my life a little brighter. Your smile, your eyes, your little habits, and even the smallest things you do make me fall in love with you all over again. I might not always find the perfect words to express my feelings, but I hope you never doubt how much you mean to me.</p>
+   <p>Thank you for being my happiness, my comfort, my favorite person, and the reason behind so many of my smiles. I wish this new year brings you endless happiness, success, good health, beautiful opportunities, and everything your heart has been wishing for. Whenever life gets difficult, I want you to remember that you don't have to face anything alone. I'll always be here to support you, encourage you, listen to you, and love you through every season of life baba ma chuu ni Mero sanu.</p>
+   <p>Seeing you makes me thank god for how much beautiful, honest and sweet and hot and sexy you are baba, those beautiful eyes, that gorgeous smile, those perfectly shaped lips, and that lovely long hair, that cute and beautiful smile always melts me down mero sanu, also that effortlessly beautiful look that doesn't need anything extra just perfect and oh how much I turn on baba seeing you wow mero sanu. The little pout yo do when you click pictures and seeing you doing that I want to kiss you at that exact moment but I feel shy too babi ahh you are so so adorable babi. 🥹 Also when you see my eyes before kissing me and when you hug me tightly and from the back also , when you like see me in the eyes and be cute around me baba I get turned on sanu. You are absolutely the meaning of beautiful and fucking gorgeous which I always used to ask myself that manche haru le beautiful and gorgeous bhancha k ho vanera and now I know the answer babi for me its you mero sanu. You are not just beautiful and gorgeous babi you are so damn how and sexy as well baba those perfectly round and big bubu of yours is my favorite food to eat baba and that perfectly curved body with the most perfect and amazing bum is my favorite and turns me on sanu. You are the most amazing person and the most beautiful sexy hot girlfriend and I am glad and thankful to godd that I have you by my side. Your kiss, your lips your eyes your hair yourr smell your perfect bubu and bumm your presence your hands your hips your legs you entirely your soul everything is my fuel baba fuel to grow fuel that motivates me to be the greatest man only for you mero babi. All those funny things you do I love it babi you dancing randomly makes me so much joyful baba seeing you sad makes me feel sad but I become strong and try to motivate you baba I love everything about you mero sanuu risauda pani I love you mero sanu risayesi danger risauchau baba but baba since I am with you from the start time jatti risaye pani I have never complained nor left baba and as I always say I am here to stay, stay by your side until death and even more babi I will be always with you forever sanu. Happy New Year to the most Beautiful and hottest and the most amazing girl, my woman I love you more than anything CHuppii💋.</p>
+   <p>I don't know exactly what this new year has planned for us, but I know one thing for sure: I want you in every chapter of it. I want more memories, more laughter, more silly moments, more adventures, more hugs, more kiss, more making love and countless reasons to smile together. I hope we grow stronger, understand each other better, and keep choosing each other every single day.</p>
+   <p><strong>Happy New Year, my beautiful girl.</strong> ❤️ May this year be as lovely as your smile and as special as the place you hold in my heart. I love you so much, and if I could make one wish for this new year, it would be to see you happy and smiling beside me, today, tomorrow, and in all the years to come.</p>
+   <p><strong>Here's to another year of us, my love. I choose you, always.</strong> ❤️😘</p>
+   <div class="signature">Forever yours, baba ❤️</div>
+   <div class="letter-actions"><button class="primary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Read it again 💗</button></div>
+  </div>
+ </article>
+</section>
+
+<script>
+const questions=[
+ {q:"What is his favourite color?",choices:["Red","Navy-blue","Black","Green"],answer:1,success:"Of course you know me, babi! 💙"},
+ {q:"When is our anniversary?",choices:["Feb 5","Jan 2","Dec 31","Mar 13"],answer:0,success:"Our special day! February 5 forever. 🥹❤️"},
+ {q:"What do I do if I have a bad mood or I am angry?",choices:["Hit people","Hit things","Crashout","Be alone and speak with Sanu"],answer:3,success:"That’s right. You’re my peace, Sanu. ❤️"}
+];
+let current=0,locked=false;
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');}
+function renderQuestion(){
+ locked=false;const item=questions[current];
+ $('counter').textContent=`Question ${current+1} of ${questions.length}`;
+ $('progress').style.width=`${current/questions.length*100}%`;
+ $('question').textContent=item.q;$('feedback').textContent='';
+ $('options').innerHTML='';
+ item.choices.forEach((choice,i)=>{
+  const b=document.createElement('button');b.className='option';b.textContent=choice;
+  b.addEventListener('click',()=>choose(i,b));$('options').appendChild(b);
+ });
+}
+function choose(i,button){
+ if(locked)return;
+ const item=questions[current];
+ if(i!==item.answer){button.classList.add('wrong');$('feedback').textContent='Almost, my love! Try one more time. 💕';return;}
+ locked=true;button.classList.add('correct');$('feedback').textContent=item.success;
+ [...$('options').children].forEach(b=>b.disabled=true);
+ $('progress').style.width=`${(current+1)/questions.length*100}%`;
+ setTimeout(()=>{current++;if(current<questions.length)renderQuestion();else startCelebration();},1150);
+}
+$('start').addEventListener('click',()=>{show('quiz');renderQuestion();});
+$('openLetter').addEventListener('click',()=>show('letter'));
+function startCelebration(){show('celebration');fireworkShow();}
+const canvas=$('fireworks'),ctx=canvas.getContext('2d');let particles=[],raf,fireworkUntil=0;
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+addEventListener('resize',resize);resize();
+function burst(x,y){
+ const colors=['#ff83b5','#ffd98a','#9ee8ff','#d6a6ff','#ffffff'];
+ for(let i=0;i<75;i++){let a=Math.random()*Math.PI*2,s=1.5+Math.random()*5.5;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*30,max:85,color:colors[Math.floor(Math.random()*colors.length)],r:1.3+Math.random()*2.2});}
+}
+function frame(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ if(Date.now()<fireworkUntil&&Math.random()<.075)burst(innerWidth*(.12+Math.random()*.76),innerHeight*(.12+Math.random()*.58));
+ particles=particles.filter(p=>p.life>0);
+ for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}
+ ctx.globalAlpha=1;
+ if(Date.now()<fireworkUntil||particles.length){raf=requestAnimationFrame(frame)}else{cancelAnimationFrame(raf);ctx.clearRect(0,0,innerWidth,innerHeight)}
+}
+function fireworkShow(){fireworkUntil=Date.now()+18000;burst(innerWidth*.5,innerHeight*.35);frame();}
+</script>
+</body>
+</html>
